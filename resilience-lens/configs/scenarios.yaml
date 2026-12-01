@@ -1,0 +1,24 @@
+# Climate scenarios for Tab 2 Resilience Score (IPCC risk framework)
+# ASSUMPTION: The future scenario applies an adjustable hazard depth multiplier as a
+# transparent simplification, NOT a downscaled physical climate projection.
+scenarios:
+  current:
+    label: "Current climate"
+    hazard_depth_multiplier: 1.0
+    return_period_years: 100
+    status: "ASSUMPTION"
+    description: "Baseline hazard depth at chosen return period."
+
+  future_rcp45_ssp245:
+    label: "Future climate (RCP 4.5 / SSP2-4.5 equivalent)"
+    hazard_depth_multiplier: 1.25
+    return_period_years: 100
+    status: "ASSUMPTION"
+    description: "Simplified adjustable flood-depth multiplier (not a climate model). RCP 4.5 (van Vuuren et al., 2011) corresponds roughly to SSP2-4.5."
+
+scoring:
+  # Resilience score (0-100) weights low flood risk and fast recovery
+  risk_weight: 0.65
+  recovery_weight: 0.35
+  # Reference max flood depth (meters) used to normalize hazard intensity
+  reference_max_depth_m: 6.0

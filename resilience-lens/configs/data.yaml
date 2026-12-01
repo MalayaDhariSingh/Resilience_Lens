@@ -1,0 +1,53 @@
+# Data preprocessing & dataset configuration for Resilience Lens
+xbd:
+  raw_dir: "data/xbd"
+  processed_dir: "data/processed"
+  crop_size: 256
+  stride: 256
+  num_classes: 5
+  ignore_index: 255
+  class_names:
+    0: "background"
+    1: "no-damage"
+    2: "minor-damage"
+    3: "major-damage"
+    4: "destroyed"
+  # Target number of balanced crops for CPU-friendly training
+  target_crops_full:
+    train: 1600
+    val: 400
+    test: 400
+  target_crops_quick:
+    train: 130
+    val: 35
+    test: 35
+  # Split strictly by disaster event (no disaster appears in more than one split)
+  split_events:
+    train:
+      - "hurricane-harvey"
+      - "hurricane-matthew"
+      - "hurricane-florence"
+      - "nepal-flooding"
+      - "moore-tornado"
+      - "santa-rosa-wildfire"
+      - "socal-fire"
+      - "mexico-earthquake"
+      - "guatemala-volcano"
+    val:
+      - "palu-tsunami"
+      - "midwest-flooding"
+    test:
+      - "joplin-tornado"
+      - "hurricane-michael"
+      - "sunda-tsunami"
+  seed: 42
+
+hazard:
+  dir: "data/hazard"
+  synthetic_filename: "synthetic_flood_depth_demo.tif"
+  return_periods: [10, 100]
+
+portfolio:
+  sample_csv: "data/processed/sample_portfolio.csv"
+  num_demo_assets: 200
+  seed: 42

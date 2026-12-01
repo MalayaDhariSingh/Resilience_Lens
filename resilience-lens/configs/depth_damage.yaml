@@ -1,0 +1,478 @@
+metadata:
+  source_document: global_flood_depth-damage_functions__10042017.pdf
+  citation: Huizinga, J., De Moel, H., & Szewczyk, W. (2017). Global flood depth-damage
+    functions. JRC EUR 28552 EN.
+  note: Flood-only depth-damage functions (0-6 m). Tables 3-1 through 3-13 are SOURCED
+    directly from the JRC PDF. Missing continent/sector cells (Africa commerce, Oceania
+    industry, Europe numeric tables) remain labeled ASSUMPTION.
+default_region: North America
+curves:
+  Africa:
+    residential:
+      status: SOURCED
+      table_name: 'Table 3-1: Average continental damage function for Africa - residential
+        buildings.'
+      pdf_page: 16
+      doc_page: 12
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.22
+      - 0.38
+      - 0.53
+      - 0.64
+      - 0.82
+      - 0.9
+      - 0.96
+      - 1.0
+    industrial:
+      status: SOURCED
+      table_name: "Table 3-10: Average continental damage function for Africa \u2013\
+        \ industry."
+      pdf_page: 30
+      doc_page: 26
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.06
+      - 0.25
+      - 0.4
+      - 0.49
+      - 0.68
+      - 0.92
+      - 1.0
+      - 1.0
+    commercial:
+      status: ASSUMPTION
+      table_name: 'N/A (Report p.22: ''No commerce functions are available for Africa'';
+        using Africa residential proxy)'
+      pdf_page: null
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.22
+      - 0.38
+      - 0.53
+      - 0.64
+      - 0.82
+      - 0.9
+      - 0.96
+      - 1.0
+  Asia:
+    residential:
+      status: SOURCED
+      table_name: 'Table 3-2: Average continental damage function for Asia - residential
+        buildings.'
+      pdf_page: 18
+      doc_page: 14
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.33
+      - 0.49
+      - 0.62
+      - 0.72
+      - 0.87
+      - 0.93
+      - 0.98
+      - 1.0
+    commercial:
+      status: SOURCED
+      table_name: "Table 3-6: Average continental damage function for Asia \u2013\
+        \ commerce."
+      pdf_page: 24
+      doc_page: 20
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.38
+      - 0.54
+      - 0.66
+      - 0.76
+      - 0.88
+      - 0.94
+      - 0.98
+      - 1.0
+    industrial:
+      status: SOURCED
+      table_name: "Table 3-11: Average continental damage function for Asia \u2013\
+        \ industry."
+      pdf_page: 31
+      doc_page: 27
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.28
+      - 0.48
+      - 0.63
+      - 0.72
+      - 0.86
+      - 0.91
+      - 0.96
+      - 1.0
+  Oceania:
+    residential:
+      status: SOURCED
+      table_name: 'Table 3-3: Average continental damage function for Oceania - residential
+        buildings.'
+      pdf_page: 19
+      doc_page: 15
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.04
+      - 0.48
+      - 0.64
+      - 0.71
+      - 0.79
+      - 0.93
+      - 0.97
+      - 0.98
+      - 1.0
+    commercial:
+      status: SOURCED
+      table_name: "Table 3-7: Average continental damage function for Oceania \u2013\
+        \ commerce."
+      pdf_page: 25
+      doc_page: 21
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.24
+      - 0.48
+      - 0.67
+      - 0.86
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+    industrial:
+      status: ASSUMPTION
+      table_name: 'N/A (Report p.31: ''No industry functions available for Oceania'';
+        using Oceania commercial proxy)'
+      pdf_page: null
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.24
+      - 0.48
+      - 0.67
+      - 0.86
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+  North America:
+    residential:
+      status: SOURCED
+      table_name: 'Table 3-4: Average continental damage function for North America
+        - residential'
+      pdf_page: 21
+      doc_page: 17
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.2
+      - 0.44
+      - 0.58
+      - 0.68
+      - 0.78
+      - 0.85
+      - 0.92
+      - 0.96
+      - 1.0
+    commercial:
+      status: SOURCED
+      table_name: "Table 3-8: Average continental damage function for North America\
+        \ \u2013 commerce."
+      pdf_page: 27
+      doc_page: 23
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.02
+      - 0.24
+      - 0.37
+      - 0.47
+      - 0.55
+      - 0.69
+      - 0.82
+      - 0.91
+      - 1.0
+    industrial:
+      status: SOURCED
+      table_name: "Table 3-12: Average continental damage function for North America\
+        \ \u2013 industry."
+      pdf_page: 33
+      doc_page: 29
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.02
+      - 0.31
+      - 0.48
+      - 0.61
+      - 0.71
+      - 0.84
+      - 0.93
+      - 0.98
+      - 1.0
+  South America:
+    residential:
+      status: SOURCED
+      table_name: 'Table 3-5: Average continental damage function for South America
+        - residential'
+      pdf_page: 22
+      doc_page: 18
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.49
+      - 0.71
+      - 0.84
+      - 0.95
+      - 0.98
+      - 1.0
+      - 1.0
+      - 1.0
+    commercial:
+      status: SOURCED
+      table_name: "Table 3-9: Average continental damage function for South America\
+        \ \u2013 commerce."
+      pdf_page: 28
+      doc_page: 24
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.61
+      - 0.84
+      - 0.92
+      - 0.99
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+    industrial:
+      status: SOURCED
+      table_name: "Table 3-13: Average continental damage function for South America\
+        \ \u2013 industry."
+      pdf_page: 34
+      doc_page: 30
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.0
+      - 0.67
+      - 0.89
+      - 0.95
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+  Europe:
+    residential:
+      status: ASSUMPTION
+      table_name: N/A (Appendix F pp.104-106 contains plots only, no numeric tables;
+        North America proxy)
+      pdf_page: null
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.2
+      - 0.44
+      - 0.58
+      - 0.68
+      - 0.78
+      - 0.85
+      - 0.92
+      - 0.96
+      - 1.0
+    commercial:
+      status: ASSUMPTION
+      table_name: N/A (Appendix F pp.104-106 contains plots only, no numeric tables;
+        North America proxy)
+      pdf_page: null
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.02
+      - 0.24
+      - 0.37
+      - 0.47
+      - 0.55
+      - 0.69
+      - 0.82
+      - 0.91
+      - 1.0
+    industrial:
+      status: ASSUMPTION
+      table_name: N/A (Appendix F pp.104-106 contains plots only, no numeric tables;
+        North America proxy)
+      pdf_page: null
+      depths_m:
+      - 0.0
+      - 0.5
+      - 1.0
+      - 1.5
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+      - 6.0
+      damage_ratio:
+      - 0.02
+      - 0.31
+      - 0.48
+      - 0.61
+      - 0.71
+      - 0.84
+      - 0.93
+      - 0.98
+      - 1.0

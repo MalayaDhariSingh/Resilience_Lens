@@ -1,0 +1,188 @@
+{
+  "model_type": "segformer",
+  "mode": "full",
+  "used_pretrained": true,
+  "epochs_trained": 8,
+  "best_epoch": 8,
+  "training_seconds": 2294.7,
+  "dataset_sizes": {
+    "train": 1600,
+    "val": 400,
+    "test": 400
+  },
+  "split_events": {
+    "train": [
+      "hurricane-harvey",
+      "hurricane-matthew",
+      "hurricane-florence",
+      "nepal-flooding",
+      "moore-tornado",
+      "santa-rosa-wildfire",
+      "socal-fire",
+      "mexico-earthquake",
+      "guatemala-volcano"
+    ],
+    "val": [
+      "palu-tsunami",
+      "midwest-flooding"
+    ],
+    "test": [
+      "joplin-tornado",
+      "hurricane-michael",
+      "sunda-tsunami"
+    ]
+  },
+  "checkpoint_path": "C:\\Users\\dhari\\Desktop\\Prep\\Resilience Lens\\resilience-lens\\outputs\\segformer_full_best.pt",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5791,
+      "val_loss": 0.4939,
+      "val_macro_iou": 0.2486,
+      "val_macro_f1": 0.3034,
+      "val_damage_macro_f1": 0.1428
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4713,
+      "val_loss": 0.4628,
+      "val_macro_iou": 0.2937,
+      "val_macro_f1": 0.3671,
+      "val_damage_macro_f1": 0.2213
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4418,
+      "val_loss": 0.477,
+      "val_macro_iou": 0.2796,
+      "val_macro_f1": 0.3412,
+      "val_damage_macro_f1": 0.1885
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4007,
+      "val_loss": 0.458,
+      "val_macro_iou": 0.3053,
+      "val_macro_f1": 0.3829,
+      "val_damage_macro_f1": 0.2414
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3754,
+      "val_loss": 0.4516,
+      "val_macro_iou": 0.3084,
+      "val_macro_f1": 0.3785,
+      "val_damage_macro_f1": 0.2322
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.358,
+      "val_loss": 0.5142,
+      "val_macro_iou": 0.2946,
+      "val_macro_f1": 0.3599,
+      "val_damage_macro_f1": 0.2101
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3433,
+      "val_loss": 0.4893,
+      "val_macro_iou": 0.3187,
+      "val_macro_f1": 0.399,
+      "val_damage_macro_f1": 0.2586
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3282,
+      "val_loss": 0.504,
+      "val_macro_iou": 0.3238,
+      "val_macro_f1": 0.4064,
+      "val_damage_macro_f1": 0.2676
+    }
+  ],
+  "test_loss": 0.4692,
+  "test_metrics": {
+    "overall_accuracy": 0.8593,
+    "macro_iou": 0.3241,
+    "macro_f1": 0.4223,
+    "damage_macro_f1": 0.2913,
+    "per_class": {
+      "background": {
+        "class_id": 0,
+        "iou": 0.8986,
+        "f1": 0.9466,
+        "precision": 0.9652,
+        "recall": 0.9287,
+        "support_px": 22942354
+      },
+      "no-damage": {
+        "class_id": 1,
+        "iou": 0.252,
+        "f1": 0.4025,
+        "precision": 0.3288,
+        "recall": 0.5188,
+        "support_px": 1534854
+      },
+      "minor-damage": {
+        "class_id": 2,
+        "iou": 0.1004,
+        "f1": 0.1824,
+        "precision": 0.187,
+        "recall": 0.1781,
+        "support_px": 783537
+      },
+      "major-damage": {
+        "class_id": 3,
+        "iou": 0.0506,
+        "f1": 0.0963,
+        "precision": 0.1021,
+        "recall": 0.0912,
+        "support_px": 555639
+      },
+      "destroyed": {
+        "class_id": 4,
+        "iou": 0.3191,
+        "f1": 0.4838,
+        "precision": 0.4386,
+        "recall": 0.5394,
+        "support_px": 337310
+      }
+    },
+    "confusion_matrix": [
+      [
+        21306546,
+        989491,
+        269746,
+        229072,
+        147499
+      ],
+      [
+        359486,
+        796313,
+        243260,
+        127862,
+        7933
+      ],
+      [
+        203294,
+        347916,
+        139540,
+        80905,
+        11882
+      ],
+      [
+        147174,
+        212550,
+        79623,
+        50679,
+        65613
+      ],
+      [
+        57936,
+        75503,
+        14034,
+        7876,
+        181961
+      ]
+    ]
+  }
+}

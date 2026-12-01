@@ -1,0 +1,22 @@
+# Cloud simulation & spatial imputation configuration
+# Imputation is a simplified approximation of Abuoliem et al. (Scientific Reports 2026),
+# NOT an exact reproduction.
+cloud:
+  coverage_levels: [0.0, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60]
+  noise_octaves: 4
+  persistence: 0.55
+  seed: 42
+  cloudsen12_dir: "data/cloudsen12" # optional offline CloudSEN12 masks
+
+detection:
+  # Occluded regions detected via high brightness + low local entropy
+  brightness_threshold: 0.78
+  entropy_threshold: 3.2
+  entropy_window: 9
+
+imputation:
+  # Hot-deck style imputation from nearby, similar, visible buildings
+  max_neighbor_radius_px: 128
+  min_neighbors: 3
+  size_similarity_weight: 0.4
+  distance_decay_px: 48.0

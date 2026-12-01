@@ -1,0 +1,277 @@
+metadata:
+  source_manual: fema_hazus-flood-model-technical-manual-6-1.pdf
+  manual_type: Flood Model Technical Manual v6.1
+  note: HAZUS Flood expresses restoration as deterministic 'Maximum Days for Restoration'
+    by flood depth (ft) and occupancy (Tables 6-4 to 6-15, PDF pp. 54-57). It does
+    NOT provide discrete structural damage-state lognormal (median, beta) curves (those
+    are in Hazus Earthquake/Hurricane manuals). Therefore, hazus_flood_restoration_tables
+    are SOURCED, while xbd_to_hazus_mapping and recovery_distributions remain ASSUMPTION.
+xbd_to_hazus_mapping:
+  1:
+    xbd_label: no-damage
+    hazus_state: none
+    status: ASSUMPTION
+    note: User/author approximation; xBD 4-class scale is not identical to Hazus damage
+      states.
+  2:
+    xbd_label: minor-damage
+    hazus_state: slight
+    status: ASSUMPTION
+    note: User/author approximation; xBD 4-class scale is not identical to Hazus damage
+      states.
+  3:
+    xbd_label: major-damage
+    hazus_state: moderate_to_extensive
+    status: ASSUMPTION
+    note: User/author approximation; xBD 4-class scale is not identical to Hazus damage
+      states.
+  4:
+    xbd_label: destroyed
+    hazus_state: complete
+    status: ASSUMPTION
+    note: User/author approximation; xBD 4-class scale is not identical to Hazus damage
+      states.
+recovery_distributions:
+  1:
+    name: no-damage
+    median_days: 1.0
+    beta: 0.3
+    initial_functionality_pct: 100.0
+    status: ASSUMPTION
+    source: approximate, replace with values from FEMA HAZUS Earthquake/Hurricane
+      technical manual
+  2:
+    name: minor-damage
+    median_days: 14.0
+    beta: 0.5
+    initial_functionality_pct: 75.0
+    status: ASSUMPTION
+    source: approximate, replace with values from FEMA HAZUS Earthquake/Hurricane
+      technical manual
+  3:
+    name: major-damage
+    median_days: 90.0
+    beta: 0.6
+    initial_functionality_pct: 30.0
+    status: ASSUMPTION
+    source: approximate, replace with values from FEMA HAZUS Earthquake/Hurricane
+      technical manual
+  4:
+    name: destroyed
+    median_days: 365.0
+    beta: 0.65
+    initial_functionality_pct: 0.0
+    status: ASSUMPTION
+    source: 'approximate (Note: Hazus Flood Table 6-4 max restoration for RES1 0-4ft
+      is 360d and 8-24ft is 720d)'
+building_type_to_hazus_occupancy:
+  residential:
+    hazus_occupancy: RES1
+    table_ref: Table 6-4 (PDF p. 54, Manual p. 6-10)
+    status: SOURCED
+  commercial:
+    hazus_occupancy: COM1
+    table_ref: Table 6-8 (PDF p. 55, Manual p. 6-11)
+    status: SOURCED
+  industrial:
+    hazus_occupancy: IND1
+    table_ref: Table 6-11 (PDF p. 56, Manual p. 6-12)
+    status: SOURCED
+hazus_flood_restoration_tables:
+- table_name: Table 6-4. Maximum Restoration Time for RES1, RES3A, RES3B and COM3
+    Occupancies
+  pdf_page: 54
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 180
+  - min_depth_ft: 0
+    max_depth_ft: 4
+    max_days_restoration: 360
+  - min_depth_ft: 4
+    max_depth_ft: 8
+    max_days_restoration: 450
+  - min_depth_ft: 8
+    max_depth_ft: 24
+    max_days_restoration: 720
+- table_name: Table 6-5. Maximum Restoration Time for RES2 Occupancy
+  pdf_page: 55
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 0
+  - min_depth_ft: 0
+    max_depth_ft: 1
+    max_days_restoration: 360
+  - min_depth_ft: 1
+    max_depth_ft: 24
+    max_days_restoration: 720
+- table_name: Table 6-6. Maximum Restoration Time for RES3C, RES3D, RES3E, RES3F,
+    and RES4 Occupancies
+  pdf_page: 55
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 270
+  - min_depth_ft: 0
+    max_depth_ft: 4
+    max_days_restoration: 450
+  - min_depth_ft: 4
+    max_depth_ft: 8
+    max_days_restoration: 540
+  - min_depth_ft: 8
+    max_depth_ft: 12
+    max_days_restoration: 630
+  - min_depth_ft: 12
+    max_depth_ft: 24
+    max_days_restoration: 720
+- table_name: Table 6-7. Maximum Restoration Time for RES5, RES6, COM4, COM5, COM7,
+    GOV1, GOV2, EDU1, and EDU2 Occupancies
+  pdf_page: 55
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 360
+  - min_depth_ft: 0
+    max_depth_ft: 4
+    max_days_restoration: 480
+  - min_depth_ft: 4
+    max_depth_ft: 8
+    max_days_restoration: 630
+  - min_depth_ft: 8
+    max_depth_ft: 12
+    max_days_restoration: 720
+  - min_depth_ft: 12
+    max_depth_ft: 24
+    max_days_restoration: 900
+- table_name: Table 6-8. Maximum Restoration Time for COM1, COM2, COM8, COM9, and
+    REL1 Occupancies
+  pdf_page: 55
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 180
+  - min_depth_ft: 0
+    max_depth_ft: 4
+    max_days_restoration: 540
+  - min_depth_ft: 4
+    max_depth_ft: 8
+    max_days_restoration: 630
+  - min_depth_ft: 8
+    max_depth_ft: 12
+    max_days_restoration: 720
+  - min_depth_ft: 12
+    max_depth_ft: 24
+    max_days_restoration: 900
+- table_name: Table 6-9. Maximum Restoration Time for COM6 Occupancy
+  pdf_page: 56
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 360
+  - min_depth_ft: 0
+    max_depth_ft: 4
+    max_days_restoration: 540
+  - min_depth_ft: 4
+    max_depth_ft: 8
+    max_days_restoration: 720
+  - min_depth_ft: 8
+    max_depth_ft: 24
+    max_days_restoration: 900
+- table_name: Table 6-10. Maximum Restoration Time for COM10 Occupancy
+  pdf_page: 56
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 0
+  - min_depth_ft: 0
+    max_depth_ft: 24
+    max_days_restoration: 30
+- table_name: Table 6-11. Maximum Restoration Time for IND1 and AGR1 Occupancies
+  pdf_page: 56
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 0
+  - min_depth_ft: 0
+    max_depth_ft: 24
+    max_days_restoration: 210
+- table_name: Table 6-12. Maximum Restoration Time for IND2 and IND6 Occupancies
+  pdf_page: 56
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 0
+  - min_depth_ft: 0
+    max_depth_ft: 24
+    max_days_restoration: 150
+- table_name: Table 6-13. Maximum Restoration Time for IND3 Occupancy
+  pdf_page: 56
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 390
+  - min_depth_ft: 0
+    max_depth_ft: 4
+    max_days_restoration: 510
+  - min_depth_ft: 4
+    max_depth_ft: 8
+    max_days_restoration: 660
+  - min_depth_ft: 8
+    max_depth_ft: 12
+    max_days_restoration: 750
+  - min_depth_ft: 12
+    max_depth_ft: 24
+    max_days_restoration: 900
+- table_name: Table 6-14. Maximum Restoration Time for IND4 Occupancy
+  pdf_page: 57
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 420
+  - min_depth_ft: 0
+    max_depth_ft: 4
+    max_days_restoration: 540
+  - min_depth_ft: 4
+    max_depth_ft: 8
+    max_days_restoration: 690
+  - min_depth_ft: 8
+    max_depth_ft: 12
+    max_days_restoration: 780
+  - min_depth_ft: 12
+    max_depth_ft: 24
+    max_days_restoration: 900
+- table_name: Table 6-15. Maximum Restoration Time for IND5 Occupancy
+  pdf_page: 57
+  status: SOURCED
+  rows:
+  - min_depth_ft: -4
+    max_depth_ft: 0
+    max_days_restoration: 240
+  - min_depth_ft: 0
+    max_depth_ft: 4
+    max_days_restoration: 600
+  - min_depth_ft: 4
+    max_depth_ft: 8
+    max_days_restoration: 690
+  - min_depth_ft: 8
+    max_depth_ft: 12
+    max_days_restoration: 780
+  - min_depth_ft: 12
+    max_depth_ft: 24
+    max_days_restoration: 900
+simulation:
+  monte_carlo_draws: 500
+  horizon_days: 365
+  seed: 42

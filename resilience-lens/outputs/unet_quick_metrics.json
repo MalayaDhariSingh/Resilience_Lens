@@ -1,0 +1,148 @@
+{
+  "model_type": "unet",
+  "mode": "quick",
+  "used_pretrained": true,
+  "epochs_trained": 3,
+  "best_epoch": 1,
+  "training_seconds": 124.2,
+  "dataset_sizes": {
+    "train": 130,
+    "val": 35,
+    "test": 35
+  },
+  "split_events": {
+    "train": [
+      "hurricane-harvey",
+      "hurricane-matthew",
+      "hurricane-florence",
+      "nepal-flooding",
+      "moore-tornado",
+      "santa-rosa-wildfire",
+      "socal-fire",
+      "mexico-earthquake",
+      "guatemala-volcano"
+    ],
+    "val": [
+      "palu-tsunami",
+      "midwest-flooding"
+    ],
+    "test": [
+      "joplin-tornado",
+      "hurricane-michael",
+      "sunda-tsunami"
+    ]
+  },
+  "checkpoint_path": "C:\\Users\\dhari\\Desktop\\Prep\\Resilience Lens\\resilience-lens\\outputs\\unet_quick_best.pt",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8506,
+      "val_loss": 0.7616,
+      "val_macro_iou": 0.2224,
+      "val_macro_f1": 0.2814,
+      "val_damage_macro_f1": 0.1287
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6752,
+      "val_loss": 0.6467,
+      "val_macro_iou": 0.2139,
+      "val_macro_f1": 0.2537,
+      "val_damage_macro_f1": 0.0832
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6514,
+      "val_loss": 0.6141,
+      "val_macro_iou": 0.2297,
+      "val_macro_f1": 0.2775,
+      "val_damage_macro_f1": 0.1116
+    }
+  ],
+  "test_loss": 0.7926,
+  "test_metrics": {
+    "overall_accuracy": 0.6979,
+    "macro_iou": 0.172,
+    "macro_f1": 0.2205,
+    "damage_macro_f1": 0.0661,
+    "per_class": {
+      "background": {
+        "class_id": 0,
+        "iou": 0.7208,
+        "f1": 0.8377,
+        "precision": 0.9569,
+        "recall": 0.745,
+        "support_px": 2097066
+      },
+      "no-damage": {
+        "class_id": 1,
+        "iou": 0.0796,
+        "f1": 0.1475,
+        "precision": 0.1053,
+        "recall": 0.2457,
+        "support_px": 96173
+      },
+      "minor-damage": {
+        "class_id": 2,
+        "iou": 0.0251,
+        "f1": 0.0489,
+        "precision": 0.0312,
+        "recall": 0.114,
+        "support_px": 41116
+      },
+      "major-damage": {
+        "class_id": 3,
+        "iou": 0.0138,
+        "f1": 0.0272,
+        "precision": 0.018,
+        "recall": 0.0559,
+        "support_px": 31472
+      },
+      "destroyed": {
+        "class_id": 4,
+        "iou": 0.0209,
+        "f1": 0.0409,
+        "precision": 0.0229,
+        "recall": 0.1921,
+        "support_px": 21769
+      }
+    },
+    "confusion_matrix": [
+      [
+        1562211,
+        170319,
+        122191,
+        85569,
+        156776
+      ],
+      [
+        39744,
+        23630,
+        13950,
+        6909,
+        11940
+      ],
+      [
+        17942,
+        11272,
+        4687,
+        2346,
+        4869
+      ],
+      [
+        10491,
+        9428,
+        5082,
+        1758,
+        4713
+      ],
+      [
+        2176,
+        9672,
+        4508,
+        1232,
+        4181
+      ]
+    ]
+  }
+}

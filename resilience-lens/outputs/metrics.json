@@ -1,0 +1,368 @@
+{
+  "model_type": "unet",
+  "mode": "quick",
+  "held_out_events": [
+    "hurricane-michael",
+    "joplin-tornado",
+    "sunda-tsunami"
+  ],
+  "n_test_crops": 35,
+  "class_distribution_pixels": {
+    "true": {
+      "background": 2097066,
+      "no-damage": 96173,
+      "minor-damage": 41116,
+      "major-damage": 31472,
+      "destroyed": 21769
+    },
+    "predicted": {
+      "background": 2094184,
+      "no-damage": 102710,
+      "minor-damage": 2931,
+      "major-damage": 50849,
+      "destroyed": 36922
+    }
+  },
+  "overall": {
+    "overall_accuracy": 0.92,
+    "macro_iou": 0.336,
+    "macro_f1": 0.4256,
+    "damage_macro_f1": 0.289,
+    "per_class": {
+      "background": {
+        "class_id": 0,
+        "iou": 0.9455,
+        "f1": 0.972,
+        "precision": 0.9727,
+        "recall": 0.9713,
+        "support_px": 2097066
+      },
+      "no-damage": {
+        "class_id": 1,
+        "iou": 0.2915,
+        "f1": 0.4514,
+        "precision": 0.4371,
+        "recall": 0.4668,
+        "support_px": 96173
+      },
+      "minor-damage": {
+        "class_id": 2,
+        "iou": 0.0124,
+        "f1": 0.0244,
+        "precision": 0.1836,
+        "recall": 0.0131,
+        "support_px": 41116
+      },
+      "major-damage": {
+        "class_id": 3,
+        "iou": 0.1033,
+        "f1": 0.1873,
+        "precision": 0.1516,
+        "recall": 0.2449,
+        "support_px": 31472
+      },
+      "destroyed": {
+        "class_id": 4,
+        "iou": 0.3272,
+        "f1": 0.493,
+        "precision": 0.3919,
+        "recall": 0.6646,
+        "support_px": 21769
+      }
+    },
+    "confusion_matrix": [
+      [
+        2036927,
+        27919,
+        1093,
+        19016,
+        12111
+      ],
+      [
+        31001,
+        44892,
+        1087,
+        17784,
+        1409
+      ],
+      [
+        11825,
+        22589,
+        538,
+        5914,
+        250
+      ],
+      [
+        8343,
+        6562,
+        175,
+        7708,
+        8684
+      ],
+      [
+        6088,
+        748,
+        38,
+        427,
+        14468
+      ]
+    ]
+  },
+  "per_event": {
+    "hurricane-michael": {
+      "overall_accuracy": 0.9264,
+      "macro_iou": 0.3071,
+      "macro_f1": 0.3886,
+      "damage_macro_f1": 0.2416,
+      "per_class": {
+        "background": {
+          "class_id": 0,
+          "iou": 0.9539,
+          "f1": 0.9764,
+          "precision": 0.9774,
+          "recall": 0.9754,
+          "support_px": 1394145
+        },
+        "no-damage": {
+          "class_id": 1,
+          "iou": 0.2841,
+          "f1": 0.4425,
+          "precision": 0.4449,
+          "recall": 0.4401,
+          "support_px": 61875
+        },
+        "minor-damage": {
+          "class_id": 2,
+          "iou": 0.013,
+          "f1": 0.0256,
+          "precision": 0.1806,
+          "recall": 0.0138,
+          "support_px": 31307
+        },
+        "major-damage": {
+          "class_id": 3,
+          "iou": 0.1382,
+          "f1": 0.2429,
+          "precision": 0.1634,
+          "recall": 0.4726,
+          "support_px": 16169
+        },
+        "destroyed": {
+          "class_id": 4,
+          "iou": 0.1465,
+          "f1": 0.2555,
+          "precision": 0.2139,
+          "recall": 0.3173,
+          "support_px": 3832
+        }
+      },
+      "confusion_matrix": [
+        [
+          1359848,
+          16825,
+          814,
+          15396,
+          1262
+        ],
+        [
+          15142,
+          27230,
+          935,
+          17483,
+          1085
+        ],
+        [
+          9525,
+          15290,
+          431,
+          5811,
+          250
+        ],
+        [
+          4956,
+          1529,
+          169,
+          7642,
+          1873
+        ],
+        [
+          1824,
+          327,
+          38,
+          427,
+          1216
+        ]
+      ]
+    },
+    "joplin-tornado": {
+      "overall_accuracy": 0.9077,
+      "macro_iou": 0.3179,
+      "macro_f1": 0.3919,
+      "damage_macro_f1": 0.2481,
+      "per_class": {
+        "background": {
+          "class_id": 0,
+          "iou": 0.9363,
+          "f1": 0.9671,
+          "precision": 0.9765,
+          "recall": 0.9578,
+          "support_px": 535674
+        },
+        "no-damage": {
+          "class_id": 1,
+          "iou": 0.2699,
+          "f1": 0.4251,
+          "precision": 0.3012,
+          "recall": 0.7222,
+          "support_px": 12144
+        },
+        "minor-damage": {
+          "class_id": 2,
+          "iou": 0.0106,
+          "f1": 0.021,
+          "precision": 0.2737,
+          "recall": 0.0109,
+          "support_px": 9809
+        },
+        "major-damage": {
+          "class_id": 3,
+          "iou": 0.0037,
+          "f1": 0.0074,
+          "precision": 0.0184,
+          "recall": 0.0047,
+          "support_px": 14162
+        },
+        "destroyed": {
+          "class_id": 4,
+          "iou": 0.3689,
+          "f1": 0.539,
+          "precision": 0.4243,
+          "recall": 0.7388,
+          "support_px": 17937
+        }
+      },
+      "confusion_matrix": [
+        [
+          513070,
+          8459,
+          169,
+          3127,
+          10849
+        ],
+        [
+          2656,
+          8771,
+          109,
+          284,
+          324
+        ],
+        [
+          2300,
+          7299,
+          107,
+          103,
+          0
+        ],
+        [
+          3105,
+          4174,
+          6,
+          66,
+          6811
+        ],
+        [
+          4264,
+          421,
+          0,
+          0,
+          13252
+        ]
+      ]
+    },
+    "sunda-tsunami": {
+      "overall_accuracy": 0.9074,
+      "macro_iou": 0.2508,
+      "macro_f1": 0.2933,
+      "damage_macro_f1": 0.1287,
+      "per_class": {
+        "background": {
+          "class_id": 0,
+          "iou": 0.9075,
+          "f1": 0.9515,
+          "precision": 0.924,
+          "recall": 0.9806,
+          "support_px": 167247
+        },
+        "no-damage": {
+          "class_id": 1,
+          "iou": 0.3467,
+          "f1": 0.5148,
+          "precision": 0.7179,
+          "recall": 0.4013,
+          "support_px": 22154
+        },
+        "minor-damage": {
+          "class_id": 2,
+          "iou": 0.0,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support_px": 0
+        },
+        "major-damage": {
+          "class_id": 3,
+          "iou": 0.0,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support_px": 1141
+        },
+        "destroyed": {
+          "class_id": 4,
+          "iou": 0.0,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support_px": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          164009,
+          2635,
+          110,
+          493,
+          0
+        ],
+        [
+          13203,
+          8891,
+          43,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          282,
+          859,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

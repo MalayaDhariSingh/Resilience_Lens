@@ -1,0 +1,29 @@
+# Python & virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Data, raw archives, and downloaded manuals (copyrighted / large)
+data/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.pdf
+*.xlsx
+
+# Large model checkpoints (keep metrics/charts/summaries in outputs/)
+outputs/*.pt
+outputs/*.pth
+outputs/*.ckpt
+outputs/*.safetensors
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

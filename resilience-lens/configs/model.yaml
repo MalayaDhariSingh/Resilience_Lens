@@ -1,0 +1,38 @@
+# Model training & evaluation configuration (CPU-only)
+model:
+  # Model A: lightweight U-Net via segmentation_models_pytorch
+  unet:
+    architecture: "unet"
+    encoder_name: "resnet18"
+    encoder_weights: "imagenet"
+    in_channels: 6 # pre (RGB) + post (RGB) concatenated
+    num_classes: 5
+    building_head: true # simplified 2-stage xView2 idea: building mask + damage head
+
+  # Model B: SegFormer-b0 adapted to 6-channel input
+  segformer:
+    pretrained_name: "nvidia/mit-b0"
+    in_channels: 6
+    num_classes: 5
+    building_head: true
+
+training:
+  batch_size: 8
+  epochs: 8
+  epochs_quick: 3
+  learning_rate: 0.0008
+  weight_decay: 0.0001
+  num_workers: 0 # safe default on Windows CPU
+  seed: 42
+
+loss:
+  # Focal Loss (Lin et al., 2017) + Dice Loss for class imbalance (major/destroyed are rare)
+  focal_gamma: 2.0
+  focal_weight: 0.65
+  dice_weight: 0.35
+  building_loss_weight: 0.3
+  # Class weights [background, no-damage, minor, major, destroyed]
+  class_weights: [0.6, 1.0, 1.8, 2.2, 2.5]
+
+outputs:
+  dir: "outputs"

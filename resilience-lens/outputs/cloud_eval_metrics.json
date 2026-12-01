@@ -1,0 +1,84 @@
+{
+  "model_type": "unet",
+  "n_test_crops": 35,
+  "note": "Simplified approximation of Abuoliem et al. (Scientific Reports 2026), not an exact reproduction.",
+  "results": [
+    {
+      "coverage_pct": 0,
+      "no_handling_acc": 0.92,
+      "no_handling_mIoU": 0.336,
+      "no_handling_dmg_mF1": 0.289,
+      "no_handling_bld_acc": 0.3548,
+      "imputed_acc": 0.92,
+      "imputed_mIoU": 0.336,
+      "imputed_dmg_mF1": 0.289,
+      "imputed_bld_acc": 0.3548
+    },
+    {
+      "coverage_pct": 10,
+      "no_handling_acc": 0.8976,
+      "no_handling_mIoU": 0.3013,
+      "no_handling_dmg_mF1": 0.238,
+      "no_handling_bld_acc": 0.3405,
+      "imputed_acc": 0.9096,
+      "imputed_mIoU": 0.3109,
+      "imputed_dmg_mF1": 0.2511,
+      "imputed_bld_acc": 0.3474
+    },
+    {
+      "coverage_pct": 20,
+      "no_handling_acc": 0.8681,
+      "no_handling_mIoU": 0.277,
+      "no_handling_dmg_mF1": 0.2066,
+      "no_handling_bld_acc": 0.3407,
+      "imputed_acc": 0.8991,
+      "imputed_mIoU": 0.2963,
+      "imputed_dmg_mF1": 0.2293,
+      "imputed_bld_acc": 0.3466
+    },
+    {
+      "coverage_pct": 30,
+      "no_handling_acc": 0.8378,
+      "no_handling_mIoU": 0.261,
+      "no_handling_dmg_mF1": 0.1874,
+      "no_handling_bld_acc": 0.3258,
+      "imputed_acc": 0.8935,
+      "imputed_mIoU": 0.2985,
+      "imputed_dmg_mF1": 0.2384,
+      "imputed_bld_acc": 0.3546
+    },
+    {
+      "coverage_pct": 40,
+      "no_handling_acc": 0.7933,
+      "no_handling_mIoU": 0.243,
+      "no_handling_dmg_mF1": 0.1712,
+      "no_handling_bld_acc": 0.3072,
+      "imputed_acc": 0.8841,
+      "imputed_mIoU": 0.2793,
+      "imputed_dmg_mF1": 0.2045,
+      "imputed_bld_acc": 0.3477
+    },
+    {
+      "coverage_pct": 50,
+      "no_handling_acc": 0.7507,
+      "no_handling_mIoU": 0.2244,
+      "no_handling_dmg_mF1": 0.1534,
+      "no_handling_bld_acc": 0.2881,
+      "imputed_acc": 0.8782,
+      "imputed_mIoU": 0.27,
+      "imputed_dmg_mF1": 0.1896,
+      "imputed_bld_acc": 0.3436
+    },
+    {
+      "coverage_pct": 60,
+      "no_handling_acc": 0.7067,
+      "no_handling_mIoU": 0.2047,
+      "no_handling_dmg_mF1": 0.1316,
+      "no_handling_bld_acc": 0.2648,
+      "imputed_acc": 0.8729,
+      "imputed_mIoU": 0.2539,
+      "imputed_dmg_mF1": 0.1579,
+      "imputed_bld_acc": 0.313
+    }
+  ]
+}
